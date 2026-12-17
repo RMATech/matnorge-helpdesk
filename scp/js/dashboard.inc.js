@@ -68,12 +68,19 @@
             if ($.datepicker === undefined)
                 return;
             clearInterval(qq);
-            $('tspan', $('#line-chart-here')).each(function(e) {
-                var text = this.firstChild.textContent;
-                if (parseInt(text) > 10000)
-                    this.firstChild.textContent =
-                        $.datepicker.formatDate('mm-dd-yy',
-                        new Date(parseInt(text) * 86400000));
+
+            getConfig().then(function(c) {
+                var dateFormat = c.date_format || 'mm-dd-yy';
+
+                $('tspan', $('#line-chart-here')).each(function() {
+                    var text = this.firstChild && this.firstChild.textContent;
+                    var ts = parseInt(text, 10);
+
+                    if (!isNaN(ts) && ts > 10000) {
+                        this.firstChild.textContent =
+                            $.datepicker.formatDate(dateFormat, new Date(ts * 86400000));
+                    }
+                });
             });
         }, 50);
         $('span.label').each(function(i, e) {

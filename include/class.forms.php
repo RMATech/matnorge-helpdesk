@@ -5102,7 +5102,11 @@ class DatetimePickerWidget extends Widget {
 class TimePickerWidget extends Widget {
 
     function render($options=array()) {
+        global $cfg;
+
         $config = $this->field->getConfiguration();
+        $timeFormat = $cfg->getTimeFormat(true);
+
         if (!isset($this->value) && ($default=$this->field->get('default')))
             $this->value = $default;
 
@@ -5145,7 +5149,8 @@ class TimePickerWidget extends Widget {
                             controlType: 'select',\n
                             timeInput: true,\n
                             timeFormat: \"%s\",\n",
-                            "hh:mm tt");
+                    Format::dtfmt_php2js($timeFormat));
+
                     echo sprintf("timezone: %s\n",
                             ($datetime->getOffset()/60));
                     ?>

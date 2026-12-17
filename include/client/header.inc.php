@@ -61,6 +61,7 @@ if (osTicket::is_ie())
         <script type="text/javascript" src="<?php echo ROOT_PATH; ?>js/jquery-3.7.0.min.js"></script>
         <script type="text/javascript" src="<?php echo ROOT_PATH; ?>js/jquery-ui-1.13.2.custom.min.js"></script>
         <script type="text/javascript" src="<?php echo ROOT_PATH; ?>js/jquery-ui-timepicker-addon.js"></script>
+        <script type="text/javascript" src="<?php echo ROOT_PATH; ?>customizationUI/js/jquery-ui-custom-date-timepicker.js"></script>
         <script src="<?php echo ROOT_PATH; ?>js/osticket.js"></script>
         <script type="text/javascript" src="<?php echo ROOT_PATH; ?>js/filedrop.field.js"></script>
         <script src="<?php echo ROOT_PATH; ?>js/bootstrap-typeahead.js"></script>
